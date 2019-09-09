@@ -31,7 +31,8 @@ crossdb-8osds-c220g5-ub18 | 4 OSD cluster | https://www.cloudlab.us/p/2ff54b83-b
 * Dual-port Intel X520-DA2 10Gb NIC (PCIe v3.0, 8 lanes)
 * Onboard Intel i350 1Gb
 
-## Running a Setup Script
+# [ QUERY EXPERIMENTS ]
+# Running Setup and Install
 1. On your local machine, create a generic SSH key (e.g. generickey.id\_rsa). This key will be used to network the nodes in the test cluster.
 2. Obtain the SSH information for the \textbf{client0} node of your cluster by clicking on the List tab in the Cloudlab UI.
 3. Run the following command to copy (i) a private SSH key over to \textbf{client0} and (ii) clone the setup repository on the client node. 
@@ -63,14 +64,68 @@ bash load_data.sh <your_pool_name> <path_to_object_file> <number_of_osds_in_clus
 # bash load_data.sh paper_exps ~/pdsw19-reprod/data/ncols100.10MB.objs.25Krows.csv 2 10000 ;
 ```
 
-## Running the Query Experiments
-1. To run the query experiments:
+# [ TRANSFORM EXPERIMENTS ] 
+## Running Setup and Install
+1. Spin up a cluster using the instructions above.
+2. Obtain the IP address of the client0 node.
+3. On your machine, set the following variables:
 ```
-//
+# on your machine :
+export IPADDR="<ip or domain address of client0>" ;
+export CLOUDLAB_USER="<your cloudlab username>" ;
+export CLOUDLAB_KEY_PATH=~/.ssh/ ;
+export CLOUDLAB_KEY="<name of your cloudlab key file>" ;
+scp -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR:~/ ;
+ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR "git clone https://github.com/KDahlgren/pdsw19-reprod" ;
+# e.g.
+# export IPADDR="c220g5-110501.wisc.cloudlab.us" ;
+# export CLOUDLAB_USER="kat" ;
+# export CLOUDLAB_KEY_PATH=~/.ssh/ ;
+# export CLOUDLAB_KEY="cloudlab.id_rsa" ;
+# scp -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR:~/ ;
+# ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR "git clone https://github.com/KDahlgren/pdsw19-reprod" ;
 ```
 
-## Running the Transform Experiments
-1. To run the transform experiments:
+2. IF RUNNING A 4 OSD CLUSTER:
 ```
-//
+# on your machine
+# 4 OSDS!!!
+ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR ;
+export NUM_OSDS=4 ;
+time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NUM_OSDS $CLOUDLAB_KEY ;
+# e.g.
+# ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR ;
+# export NUM_OSDS=4 ;
+# time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NUM_OSDS $CLOUDLAB_KEY ;
+```
+
+3. IF RUNNING AN 8 OSD CLUSTER:
+```
+# on your machine
+# 8 OSDS!!!
+ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR ;
+export NUM_OSDS=8 ;
+time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NUM_OSDS $CLOUDLAB_KEY ;
+# e.g.
+# ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR ;
+# export NUM_OSDS=8 ;
+# time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NUM_OSDS $CLOUDLAB_KEY ;
+```
+
+4. Run the experiments from the Skyhook build directory.
+```
+# on client0
+cd /mnt/sda4/skyhookdm-ceph/build/ ;
+```
+
+5. IF RUNNING THE TRANSFORM EXPERIMENTS ON A 4 OSD CLUSTER: 
+```
+# 4 osds
+bash run_transform_tests.sh 4 100 paper_exps True 10 1 1000 1000srcs_1target_10MB ncols100 10 ;
+```
+
+6. IF RUNNING THE TRANSFORM EXPERIMENTS ON A 8 OSD CLUSTER: 
+```
+# 8 osds
+bash run_transform_tests.sh 8 100 paper_exps True 10 1 1000 1000srcs_1target_10MB ncols100 10 ;
 ```
