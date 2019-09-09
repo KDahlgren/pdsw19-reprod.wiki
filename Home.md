@@ -124,7 +124,7 @@ cd /mnt/sda4/skyhookdm-ceph/build/ ;
 bash run_transform_tests.sh 4 100 paper_exps True 10 1 1000 1000srcs_1target_10MB ncols100 10 ;
 ```
 
-6. IF RUNNING THE TRANSFORM EXPERIMENTS ON A 8 OSD CLUSTER: 
+6. IF RUNNING THE TRANSFORM EXPERIMENTS ON AN 8 OSD CLUSTER: 
 ```
 # 8 osds
 bash run_transform_tests.sh 8 100 paper_exps True 10 1 1000 1000srcs_1target_10MB ncols100 10 ;
