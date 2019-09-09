@@ -47,21 +47,36 @@ ssh -i ~/.ssh/generickey.id\_rsa yourCloudlabUsername@$IPADDR "git clone https:/
 # on your machine :
 ssh -i ~/.ssh/generickey.id\_rsa yourCloudlabUsername@IPADDR;
 # on the client0 machine :
-bash pdsw19-reprod/scripts/skyhookdm-ceph-install-wrapper.sh 2 generickey.id_rsa ;
+bash pdsw19-reprod/scripts/skyhookdm-ceph-install-wrapper.sh <nosds> <generickey-path>
 ```
-5. Prepare the data for use in the experiments:
+5. Prepare the data for use in the experiments. Create objects in Arrow and Flatbuffer-Flexbuff (FBX) format.
 ```
-bash pdsw19-reprod/scripts/create_objs.sh ;
+./create_objs.sh ;
 ```
 6. Prepare the data for use in the experiments:
 ```
 bash pdsw19-reprod/scripts/create_objs.sh ;
 ```
-7. Load the data for experiments:
+7. Load the data for experiments. This creates all 4 data pools, lineitem and ncols100 for FBX and Arrow, and loads the sample objects.
 ```
-bash load_data.sh <your_pool_name> <path_to_object_file> <number_of_osds_in_cluster> <number_of_objects> ;
+./load-wrapper-10MB.sh <nosds> <nobjects> ;
 # e.g.
-# bash load_data.sh paper_exps ~/pdsw19-reprod/data/ncols100.10MB.objs.25Krows.csv 2 10000 ;
+# ./load_data-10MB.sh 2 10000 ;
+```
+8. Run experiments from the Skyhook build directory.
+```
+cd /mnt/sda4/skyhookdm-ceph/build ;
+./run_query_test_lineitem.sh  -n <numobjs> -p <poolname> -r <numruns-to-average> -o <numosds>  -s <schemaname, i.e. "lineitem" or ncols100"> ;
+```
+9. LINEITEM DATASET QUERIES
+```
+./run_query_test_lineitem.sh  -n 10000 -p lineitem.10MB.fbx   -r 3 -o 8  -s "lineitem" | tee  runquery.8osds.lineitem.10MB.fbxclient0.log
+./run_query_test_lineitem.sh  -n 10000 -p lineitem.10MB.arrow -r 3 -o 8  -s "lineitem" | tee  runquery.8osds.lineitem.10MB.arrow.client0.log
+```
+10. NCOLS100 DATASET QUERIES
+```
+./run_query_test_ncols100.sh  -n 10000 -p lineitem.10MB.fbx   -r 3 -o 8  -s "ncols100" | tee  runquery.8osds.ncols100.10MB.fbxclient0.log
+./run_query_test_ncols100.sh  -n 10000 -p lineitem.10MB.arrow -r 3 -o 8  -s "ncols100" | tee  runquery.8osds.ncols100.10MB.arrow.client0.log
 ```
 
 # [ TRANSFORM EXPERIMENTS ] 
