@@ -86,17 +86,17 @@ cd /mnt/sda4/skyhookdm-ceph/build ;
 3. On your machine, set the following variables:
 ```
 # on your machine :
-export IPADDR="<ip or domain address of client0>" ;
-export CLOUDLAB_USER="<your cloudlab username>" ;
+export IPADDR=<ip or domain address of client0> ;
+export CLOUDLAB_USER=<your cloudlab username> ;
 export CLOUDLAB_KEY_PATH=~/.ssh/ ;
-export CLOUDLAB_KEY="<name of your cloudlab key file>" ;
+export CLOUDLAB_KEY=<name of your cloudlab key file> ;
 scp -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR:~/ ;
 ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR "git clone https://github.com/KDahlgren/pdsw19-reprod" ;
 # e.g.
-# export IPADDR="c220g5-110501.wisc.cloudlab.us" ;
-# export CLOUDLAB_USER="kat" ;
+# export IPADDR=c220g5-110501.wisc.cloudlab.us ;
+# export CLOUDLAB_USER=kat ;
 # export CLOUDLAB_KEY_PATH=~/.ssh/ ;
-# export CLOUDLAB_KEY="cloudlab.id_rsa" ;
+# export CLOUDLAB_KEY=cloudlab.id_rsa ;
 # scp -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR:~/ ;
 # ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR "git clone https://github.com/KDahlgren/pdsw19-reprod" ;
 ```
