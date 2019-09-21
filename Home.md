@@ -107,10 +107,12 @@ ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR "git clone https:
 # 4 OSDS!!!
 ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR ;
 export NUM_OSDS=4 ;
+export CLOUDLAB_KEY=“~/.ssh/<name of your cloudlab key file>" ;
 time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NUM_OSDS $CLOUDLAB_KEY ;
 # e.g.
 # ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR ;
 # export NUM_OSDS=4 ;
+# export CLOUDLAB_KEY=“~/.ssh/cloudlab.id_rsa" ;
 # time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NUM_OSDS $CLOUDLAB_KEY ;
 ```
 
@@ -120,10 +122,12 @@ time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NU
 # 8 OSDS!!!
 ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR ;
 export NUM_OSDS=8 ;
+export CLOUDLAB_KEY=“~/.ssh/<name of your cloudlab key file>" ;
 time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NUM_OSDS $CLOUDLAB_KEY ;
 # e.g.
 # ssh -i $CLOUDLAB_KEY_PATH/$CLOUDLAB_KEY $CLOUDLAB_USER@$IPADDR ;
 # export NUM_OSDS=8 ;
+# export CLOUDLAB_KEY=“~/.ssh/cloudlab.id_rsa" ;
 # time bash pdsw19-reprod/scripts/transforms-skyhookdm-ceph-install-wrapper.sh $NUM_OSDS $CLOUDLAB_KEY ;
 ```
 
